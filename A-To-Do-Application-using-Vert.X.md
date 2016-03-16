@@ -65,7 +65,7 @@ For every todo entry we need to maintain four pieces of information:
 * URL        -  unique URL for every ToDo task
 * Order      -  has an integer value
 
-Keeping this in mind, we create a [ToDoItem POJO class](https://github.com/Ashwin-Surana/to-do-backend/blob/master/src/main/java/io/vertx/example/todo/domain/ToDoItem.java). We will use this class to store information on every todo entry the user makes.
+Keeping this in mind, we create a [ToDoItem](https://github.com/Ashwin-Surana/to-do-backend/blob/master/src/main/java/io/vertx/example/todo/domain/ToDoItem.java) POJO class. We will use this class to store information on every todo entry the user makes.
 
 _**note:** It is important that we don't change the name of the fields as we will be encoding and decoding objects of this class using [Json](http://vertx.io/docs/apidocs/io/vertx/core/json/Json.html) class provided by Vert.X Core API._
 
@@ -212,7 +212,7 @@ _**note:** The above link assumes that you are executing the application in your
 
 If all the test cases pass, cheers! You have successfully built your first web application using Vert.X. 
 
-To see our application in action, we make use of the client provided by the todobackend site. Open this [site](http://www.todobackend.com/client/index.html), paste the link `http://localhost:8000/todo` and enjoy the app.
+To see the application in action, we make use of the client provided by the todobackend site. Open this [site](http://www.todobackend.com/client/index.html), paste the link `http://localhost:8000/todo` and enjoy the app.
 
 THE END
  
