@@ -71,6 +71,7 @@ _**note:** It is important that we don't change the name of the fields as we wil
 
  Next up, we have to maintain the todo list of items in our application. The user should be able to fetch all todo items, create a new todo item, delete as well as update an existing item. So, the next step is to write a service to support all these operations and maintain a list of todos. This [ToDoService](https://github.com/Ashwin-Surana/to-do-backend/blob/master/src/main/java/io/vertx/example/todo/service/ToDoService.java) class will maintain the entries of every ToDoItem and supports all operations discussed above.
 
+###It's time for Vert.X###
 Now that we are done writing the service, it’s time to get to the heart of the application - Vert.x! We start off by creating a verticle. Verticles are chunks of code deployed and run by Vert.x. The advantage of Vert.X is that you don’t have to stick to one language. It is a polyglot framework - we can implement one verticle, in say Java and another in Groovy. (But for our application, we restrict ourselves to Java 8).
 
 So here we have a [ToDoVerticle] which implements the REST endpoints mentioned above. Don't get overwhelmed by the lines of code in the ToDoVerticle. To make it easier for you to understand, let's analyse the  code in bits and pieces. 
