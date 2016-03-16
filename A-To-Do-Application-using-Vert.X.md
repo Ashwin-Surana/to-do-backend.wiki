@@ -1,9 +1,8 @@
-What’s the best way to learn about a framework? By building an application on it, of course! This post will get you kickstarted in Vert.X as we develop a simple Todo Web application easily using Vert.x.
-
+What’s the best way to learn about a framework? By building an application on it, of course! This post will get you kickstarted in Vert.X as we develop a simple Todo Web application.
 ###What "To Do" ?###
-A ToDo app, in layman’s terms, simply maintains a list of todo entries.(Duh!) In geek speak, it is a CRUD application in which a user can create a todo entry and then view, modify and delete entries. As with any web application, we need to develop a frontend like a webpage; and a backend to write the Web services. Good news! half our work is already done- thanks to the [todobackend](http://todobackend.com) site. 
+A ToDo app, in layman’s terms, simply maintains a list of todo entries.(Duh!) In geek speak, it is a CRUD application in which a user can create a todo entry and then view, modify and delete entries. As with any web application, we need to develop a frontend like a webpage; and a backend to write the Web services. Good news! Half our work is already done- thanks to the [todobackend](http://todobackend.com) site. 
 
-The site has a ready made [client](http://todobackend.com/client/index.html), which we will be using as our front end. This website defines a simple web API in the form of a todo list and users can create their own identical APIs using various tech stacks, which is what we will be doing in this post. The site also provides a [spec runner](http://todobackend.com/specs/index.html) to verify that the user implementation is identical to the base implementation.
+The site has a readymade [client](http://todobackend.com/client/index.html), which we will be using as our front end. This website defines a simple web API in the form of a todo list and users can create their own identical APIs using various tech stacks, which is what we will be doing in this post. The site also provides a [spec runner](http://todobackend.com/specs/index.html) to verify that the user implementation is identical to the base implementation.
 
 In this application, you will learn to:
 * Setup [CORS](http://enable-cors.org/) in Vert.X
@@ -21,7 +20,7 @@ Once that’s done, check if your project structure looks like this
      │       └── java
      └── pom.xml
 ```
-Yes? Brilliant! Let’s update the pom.xml with dependencies and other properties. We will be using Vert.X Web API as mentioned in the dependencies of pom.xml. Vert.X 
+Yes? Brilliant! Let’s update the pom.xml with dependencies and other properties. We will be using Vert.X Web API as mentioned in the dependencies of pom.xml. 
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -353,9 +352,7 @@ private void setupCORS() {
 ```
 In the init() method, we create a [Router](http://vertx.io/docs/apidocs/io/vertx/ext/web/Router.html) object. This router object is responsible for routing all incoming HTTP requests to the first matching [Route](http://vertx.io/docs/apidocs/io/vertx/ext/web/Route.html). A route then invokes the request handler, if the request's path, method, etc. match the criteria. So once the router object is created, we instantiate the ToDoService, followed by a method call to setupCORS(). 
 
-For further understanding of CORS, you can refer to this [site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). Here for both the route "/todo" and "/todo/:id", we define the CORSHandler to allow only the mentioned set of HTTPMethods for those routes.
-
-Now that we have understood the init() part, let's move on to the setRoutes() method.
+For further understanding of CORS, you can refer to this [site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS). Here for both the route "/todo" and "/todo/:id", we define the CORSHandler to allow only the mentioned set of HTTPMethods for those routes. The "_:id_" in route "_/todo/:id_" is called the path parameter. Now that we have understood the init() part, let's move on to the setRoutes() method.
 ```
 private void setRoutes() {
                 // TODO_URL = "/todo"
@@ -374,7 +371,7 @@ router.get(TODO_URL).handler(this::getToDos);
 ```
 In the above code, we tell the router to invoke getToDos() method if a HttpRequest of HttpMethod **GET** arrives on the route TODO_URL = "/todo". Similarly you can interpret the other routes that has been defined. In the above code this::getToDos is a lambda expression that has been introduced in Java 8.
 
-Lets look in to this Handler - getToDos()
+Lets look in to this handler - getToDos()
 ```
 private void getToDos(RoutingContext context) {
         context.response().setStatusCode(HttpResponseStatus.OK.code())
@@ -411,7 +408,7 @@ private void startServer() {
 ```
 We create a HttpServer which listens to a port and a host address as set in the system property. We attach a request handler for the server so that for all incoming request to this HttpServer, the router then routes the request to a matching route.
 
-Atlast, we are done with coding. But aren't we missing a main method? Well we don't have to write one. We will be using the Launcher main class available in Vert.X Core API. With this, we can move on to the next step, packaging the application.
+At last, we are done with coding. But aren't we missing a main method? Well we don't have to write one. We will be using the Launcher main class available in Vert.X Core API. With this, we can move on to the next step, packaging the application.
 
 ###TODO: Package Application###
 
@@ -464,8 +461,9 @@ We are setting the system property http.port to be 8000, on which the HttpServer
 http://localhost:8000/todo
 ```
 _**note:** The above link assumes that you are executing the application in your own machine (i.e. localhost). If that's not the case, modify the link to your server's address._
-If all the test cases pass, cheers! you have successfully built your first web application using Vert.X. 
 
-Now to use this todo application, we make use of the client provided by the site. Go to this [site](http://www.todobackend.com/client/index.html), paste the link to your server as mentioned above and enjoy your App. 
+If all the test cases pass, cheers!You have successfully built your first web application using Vert.X. 
+
+Now to use this todo application, we make use of the client provided by the todobackend site. Go to this [site](http://www.todobackend.com/client/index.html), paste the link to your server as mentioned above and enjoy your App. 
 
 
