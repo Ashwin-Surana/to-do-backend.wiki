@@ -74,7 +74,7 @@ _**note:** It is important that we don't change the name of the fields as we wil
 ###It's time for Vert.X###
 Now that we are done writing the service, it’s time to get to the heart of the application - Vert.x! We start off by creating a verticle. Verticles are chunks of code deployed and run by Vert.x. The advantage of Vert.X is that you don’t have to stick to one language. It is a polyglot framework - we can implement one verticle, in say Java and another in Groovy. (But for our application, we restrict ourselves to Java 8).
 
-So here we have a [ToDoVerticle] which implements the REST endpoints mentioned above. Don't get overwhelmed by the lines of code in the ToDoVerticle. To make it easier for you to understand, let's analyse the  code in bits and pieces. 
+So here we have a [ToDoVerticle](https://github.com/Ashwin-Surana/to-do-backend/blob/master/src/main/java/io/vertx/example/todo/verticles/ToDoVerticle.java) which implements the REST endpoints mentioned above. Don't get overwhelmed by the lines of code in the ToDoVerticle. To make it easier for you to understand, let's analyse the  code in bits and pieces. 
 
 ```
 public void start() throws Exception {
@@ -124,7 +124,7 @@ Vert.x Web features fluent API's for creating RESTful services. Using these API'
 * `DELETE /todo/:id` : _Deletes the todo which has url ending with /todo/{id value}_
 * `PATCH /todo/:id` : _Updates the values of the existing todo entry_ 
 
-_**note:** The "_:id_" in route "_/todo/:id_" is called the [path parameter](http://vertx.io/docs/vertx-web/js/#_capturing_path_parameters)._
+_**note:** The ":id" in route "/todo/:id" is called the [path parameter](http://vertx.io/docs/vertx-web/js/#_capturing_path_parameters)._
 
 In the `setRoutes()` method, mapping for a HTTP request on a route and its corresponding handler is provided to the router.
 ```
