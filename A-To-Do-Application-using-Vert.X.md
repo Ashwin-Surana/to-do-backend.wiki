@@ -94,7 +94,7 @@ When the verticle is deployed, its start method is invoked. In this method, we h
 In the init() method, we create a [Router](http://vertx.io/docs/apidocs/io/vertx/ext/web/Router.html) object. This router object is responsible for routing all incoming HTTP requests to the first matching [Route](http://vertx.io/docs/apidocs/io/vertx/ext/web/Route.html). A route then invokes the request handler, if the request's path, method, etc. match the criteria. So once the router object is created, we instantiate the ToDoService, followed by a method call to setupCORS(). 
 
 ###TODO: Setup CORS###
-For the routes "/todo" and "/todo/:id", we define the `CorsHandler` to allow only the mentioned set of HTTPMethods for those routes.
+For the routes "/todo" and "/todo/:id", we define the `CorsHandler`.
 ```
  private void setupCORS() {
         Set<HttpMethod> toDoUrlMethodSet = new HashSet<>(Arrays.asList(HttpMethod.GET,
@@ -189,10 +189,34 @@ With this done, we can now compile and build our application. But aren't we miss
 The idea is to package the whole application along with all its dependencies as a single executable jar. We will use the [Apache Maven Shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/) to create a shaded executable jar. So let's update [pom.xml](https://github.com/Ashwin-Surana/to-do-backend/blob/master/pom.xml) to use this plugin for packaging.
 
 ```
-    <manifestEntries>
-         <Main-Class>io.vertx.core.Launcher</Main-Class>
-         <Main-Verticle>io.vertx.example.todo.verticles.ToDoVerticle</Main-Verticle>
-     </manifestEntries>
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>2.4.3</version>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+            <configuration>
+                <transformers>
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                        <manifestEntries>
+                            <Main-Class>io.vertx.core.Launcher</Main-Class>
+                            <Main-Verticle>io.vertx.example.todo.verticles.ToDoVerticle</Main-Verticle>
+                        </manifestEntries>
+                    </transformer>
+                    <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                        <resource>META-INF/services/io.vertx.core.spi.VerticleFactory</resource>
+                    </transformer>
+                </transformers>
+                <artifactSet />
+                <outputFile>${project.build.directory}/${project.artifactId}-${project.version}-fat.jar</outputFile>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
 ```
 In the `manifestEntries`, we have  Main class and the ToDoVerticle. To package the application, navigate to the directory where **pom.xml** is present and run the following command 
 ```
@@ -214,7 +238,7 @@ If all the test cases pass, cheers! You have successfully built your first web a
 
 To see the application in action, we make use of the client provided by the todobackend site. Open this [site](http://www.todobackend.com/client/index.html), paste the link `http://localhost:8000/todo` and enjoy the app.
 
-THE END
+That's all folks!
  
 
 
