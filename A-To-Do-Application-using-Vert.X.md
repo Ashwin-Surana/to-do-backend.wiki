@@ -81,7 +81,7 @@ public void start() throws Exception {
         init();
         setRoutes();
         startServer();
-    }
+}
 ```
 When the verticle is deployed, its start method is invoked. In this method, we have made sequential calls to init(), setRoutes() and startServer(). Let's look at what the init() method does.
 ``` 
@@ -89,7 +89,7 @@ When the verticle is deployed, its start method is invoked. In this method, we h
         router = Router.router(vertx);
         toDoService = new ToDoService();
         setupCORS();
-    }
+ }
 ```
 In the init() method, we create a [Router](http://vertx.io/docs/apidocs/io/vertx/ext/web/Router.html) object. This router object is responsible for routing all incoming HTTP requests to the first matching [Route](http://vertx.io/docs/apidocs/io/vertx/ext/web/Route.html). A route then invokes the request handler, if the request's path, method, etc. match the criteria. So once the router object is created, we instantiate the ToDoService, followed by a method call to setupCORS(). 
 
@@ -137,7 +137,7 @@ private void setRoutes() {
         router.get(TODO_ID_URL).handler(this::getToDoWithId);
         router.delete(TODO_ID_URL).handler(this::deleteToDoWithId);
         router.patch(TODO_ID_URL).handler(this::updateToDoWithId);
-    }
+}
 ```
 To drill down further, consider this line
 ```
@@ -149,27 +149,27 @@ Let's take a look in to `getToDos()` method to gain understanding on how to proc
 ```
 private void getToDos(RoutingContext context) {
         context.response().setStatusCode(HttpResponseStatus.OK.code())
+                .putHeader("content-type", "application/json; charset=utf-8")
                 .end(Json.encode(toDoService.getAll()));
 }
-
 ```
-Every handler gets a [RoutingContext](http://vertx.io/docs/apidocs/io/vertx/ext/web/RoutingContext.html) object, for the accepted request. The context has access to [HttpServerRequest](http://vertx.io/docs/apidocs/io/vertx/core/http/HttpServerRequest.html) and [HttpServerResponse](http://vertx.io/docs/apidocs/io/vertx/core/http/HttpServerResponse.html). So when we get a GET request from the user, we encode the list of todo items as a json message and send it as a response with the http response status code as 200.
+Every handler gets a [RoutingContext](http://vertx.io/docs/apidocs/io/vertx/ext/web/RoutingContext.html) object, for the accepted request. The context has access to [HttpServerRequest](http://vertx.io/docs/apidocs/io/vertx/core/http/HttpServerRequest.html) and [HttpServerResponse](http://vertx.io/docs/apidocs/io/vertx/core/http/HttpServerResponse.html). So when we get a GET request from the user, we encode the list of todo items as a json message and send it as a response with content type as `application/json` and the HTTP response status code as `200` (i.e. OK). 
 
 That was quite simple right? Now let's try understanding another handler, `createToDo()`
 ```
-private void createToDo(RoutingContext context) {
-        HttpServerRequest req = context.request();
-        HttpServerResponse response = context.response();
-        req.bodyHandler(buffer -> {
+ private void createToDo(RoutingContext context) {
+        context.request().bodyHandler(buffer -> {
             ToDoItem item = Json.decodeValue(buffer.getString(0, buffer.length()), ToDoItem.class);
             item.setUrl(context.request().absoluteURI());
-            String responseJson = Json.encode(toDoService.add(item));
-            response.setStatusCode(HttpResponseStatus.CREATED.code())
-                        .end(responseJson);
+            context.response().setStatusCode(HttpResponseStatus.CREATED.code())
+                    .putHeader("content-type", "application/json; charset=utf-8")
+                    .end(Json.encode(toDoService.add(item)));
+
         });
-    }
+ }
+
 ```  
-When the user creates a new todo entry in the webpage, a **POST** request is received. The body of this request contains the information of this todo entry as a json string. We decode this Json string as a todo item and add it to the todo list and send the repsonse as json string of the created todo item and HTTP Status as **CREATED**. 
+When the user creates a new todo entry in the webpage, a **POST** request is received. The body of this request contains the information of this todo entry as a json string. We decode this json string as a todo item and add it to the todo list and send the repsonse as json string of the created todo item and HTTP Status as **CREATED**. 
 
 Similarly other REST API's have been implemented. So far we are done initializing the CORS handlers on the route and implementing the REST services. What's remaining is to start an HTTP Server. That's what the method call to         startServer() does.
 
